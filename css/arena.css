@@ -191,3 +191,45 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 .hq.nopassage .opt { min-height: 84px; }
 .hq.nopassage .opt .tx { font-size: 1.55rem; }
 .pchip .nm { font-size: 1.05rem; }
+
+/* ---------- self-paced games ---------- */
+.qnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; }
+.qnav button { min-width: 40px; height: 40px; padding: 0 6px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+.qnav button.picked { border-color: var(--navy); background: var(--beige); }
+.qnav button.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.qnav button.no { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+.qnav button.cur { box-shadow: 0 0 0 3px var(--gold); }
+.qnav button.sub { padding: 0 12px; background: var(--navy); border-color: var(--navy); color: #fff; }
+.qnav button:disabled { opacity: .6; }
+.navrow { position: sticky; bottom: 10px; display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 14px; }
+.navrow .btn { box-shadow: var(--shadow); }
+.navrow .btn.ghost { background: #fff; }
+.qhead .clock { font-variant-numeric: tabular-nums; }
+.clock.low { color: var(--rust); }
+.fbline { font-weight: 800; margin: 8px 0; } .fbline.ok { color: var(--ok); } .fbline.no { color: var(--no); }
+.fb-pop { border-radius: 14px; padding: 14px; text-align: center; color: #fff; font-weight: 800; font-size: 1.4rem; margin: 10px 0; animation: pop .3s ease-out both; }
+.fb-pop.ok { background: var(--ok); } .fb-pop.no { background: var(--no); }
+.statrow.three { grid-template-columns: 1fr 1fr 1fr; }
+.review-list .rv { padding: 14px; margin-bottom: 12px; }
+.review-list .rvhead { display: flex; justify-content: space-between; align-items: center; }
+.review-list .rvhead .fbline { margin: 0; }
+.review-list .opts.small .opt { min-height: 44px; }
+.review-list .opts.small .opt .L { width: 40px; font-size: 1rem; }
+.review-list .opts.small .opt .tx { font-size: .95rem; padding: 8px 12px; }
+.review-list .opts.small .opt.dim { opacity: .6; }
+.review-list .mine { font-style: normal; font-weight: 700; color: var(--plum); }
+.review-list .why { margin: 10px 0 0; font-size: .95rem; }
+.review-list .why b { color: var(--plum); }
+.selfboard { display: grid; gap: 8px; max-width: 1180px; width: 100%; margin: 0 auto; }
+.prow { display: grid; grid-template-columns: 44px 48px minmax(140px, 1.3fr) 2fr 70px 100px 110px; align-items: center; gap: 14px; padding: 8px 16px; }
+.prow.fin { background: var(--ok-bg); }
+.prow .rk { font-size: 1.35rem; font-weight: 900; color: var(--navy); text-align: center; }
+.prow .nm { font-size: 1.2rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prow .prog { display: flex; align-items: center; gap: 10px; }
+.prow .track { flex: 1; height: 12px; background: var(--beige); border-radius: 99px; overflow: hidden; }
+.prow .track i { display: block; height: 100%; background: var(--gold); transition: width .4s ease; }
+.prow .cnt { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 3.2em; }
+.prow .ok-n { font-weight: 800; color: var(--ok); }
+.prow .sc { font-size: 1.3rem; font-weight: 900; color: var(--navy); text-align: right; font-variant-numeric: tabular-nums; }
+.qtop .secs.clock { min-width: 3.2em; }
+@media (max-width: 1000px) { .prow { grid-template-columns: 36px 40px 1fr 1fr 70px; } .prow .ok-n, .prow .badge-pill, .prow > .muted:last-child { display: none; } }

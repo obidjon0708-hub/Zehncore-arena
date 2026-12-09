@@ -260,3 +260,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 .navdot.open { background: var(--navy); border-color: var(--navy); color: #fff; }
 .navpanel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin: 8px 0 4px; box-shadow: var(--shadow); animation: rise .2s ease-out both; }
 .navpanel .qnav { margin: 0; }
+
+/* questions from the website's question bank: underlined parts and long, multi-line explanations */
+u.ul { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.review-list .why, .explain, .explainbox { white-space: pre-line; }

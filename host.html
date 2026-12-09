@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sat_bek Arena · Teacher screen</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.8/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/literata@5.2.8/index.css">
+<link rel="stylesheet" href="/css/arena.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="host">
+  <header class="hbar">
+    <div class="brand">Sat<b>_</b>bek <span class="muted" id="bar-sub">Arena</span></div>
+    <div class="meta">
+      <span id="bar-pin" class="pinchip hidden"></span>
+      <span id="bar-net" class="hidden" role="status">Reconnecting…</span>
+      <button class="icon" id="btn-sound" type="button" aria-pressed="false">Sound on</button>
+      <button class="icon" id="btn-full" type="button">Full screen</button>
+      <button class="icon hidden" id="btn-logout" type="button">Sign out</button>
+      <button class="icon hidden" id="btn-end" type="button">End game</button>
+    </div>
+  </header>
+  <main class="hmain" id="main" aria-live="polite"></main>
+</div>
+<dialog id="dlg"><p id="dlg-text"></p><div class="hactions"><button class="btn ghost small" id="dlg-no" type="button">Cancel</button><button class="btn small" id="dlg-yes" type="button">Yes</button></div></dialog>
+<script type="module" src="/dist/host.js"></script>
+</body>
+</html>

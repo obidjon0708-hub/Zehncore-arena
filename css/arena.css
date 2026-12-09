@@ -233,3 +233,30 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 .prow .sc { font-size: 1.3rem; font-weight: 900; color: var(--navy); text-align: right; font-variant-numeric: tabular-nums; }
 .qtop .secs.clock { min-width: 3.2em; }
 @media (max-width: 1000px) { .prow { grid-template-columns: 36px 40px 1fr 1fr 70px; } .prow .ok-n, .prow .badge-pill, .prow > .muted:last-child { display: none; } }
+
+/* ---------- choosing questions and times ---------- */
+.picker { display: grid; gap: 6px; max-height: 420px; overflow: auto; padding: 2px; }
+.pick-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+.pick-row.on { border-color: var(--navy); background: var(--beige); }
+.pick-name { display: grid; gap: 2px; min-width: 0; }
+.pick-name b { color: var(--navy); }
+.pick-name .muted { font-size: .85rem; }
+.pick-ctl { display: flex; align-items: center; gap: 6px; flex: none; }
+.pick-ctl input, .time-row input { width: 76px; text-align: center; font: inherit; font-size: 1.05rem; font-weight: 700; padding: 8px; border-radius: 10px; border: 2px solid var(--line); min-height: 44px; color: var(--ink); }
+.pick-ctl input:focus, .time-row input:focus { border-color: var(--navy); outline: none; }
+.mini { border: 2px solid var(--line); background: #fff; border-radius: 10px; min-width: 40px; min-height: 40px; font-weight: 800; color: var(--navy); }
+.mini.wide { padding: 0 12px; font-weight: 700; }
+.mini:hover { border-color: var(--navy); }
+.pick-total { margin-top: 8px; font-weight: 800; color: var(--navy); }
+.pick-total.empty { color: var(--muted); font-weight: 600; }
+.time-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.time-hint { margin: 4px 0 0; font-size: .9rem; }
+@media (max-width: 640px) { .pick-row { flex-direction: column; align-items: stretch; } .pick-ctl { flex-wrap: wrap; } }
+
+/* question list behind a round button (self-paced) */
+.qhead-r { display: flex; align-items: center; gap: 10px; }
+.navdot { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--line); background: #fff; color: var(--navy); display: grid; place-items: center; padding: 0; box-shadow: var(--shadow); }
+.navdot:hover { border-color: var(--navy); }
+.navdot.open { background: var(--navy); border-color: var(--navy); color: #fff; }
+.navpanel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin: 8px 0 4px; box-shadow: var(--shadow); animation: rise .2s ease-out both; }
+.navpanel .qnav { margin: 0; }

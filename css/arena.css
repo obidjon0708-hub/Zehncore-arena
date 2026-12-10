@@ -299,3 +299,32 @@ u.ul { text-decoration: underline; text-decoration-thickness: 2px; text-underlin
 .rstate.live { color: #fff; background: var(--red); border-color: var(--red); }
 .rstate.wait { color: var(--cream); }
 @media (max-width: 560px) { .recent { padding: 18px; } .recent-row { flex-direction: column; align-items: stretch; } .recent-ctl > * { flex: 1; } }
+
+/* fair play (anti-cheat) on the student's screen */
+body.guarded #main { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.guarded #main input, body.guarded #main textarea { -webkit-user-select: text; user-select: text; }
+.watermark { position: fixed; inset: 0; pointer-events: none; z-index: 40; background-repeat: repeat; }
+body.veiled #main { filter: blur(14px); transition: filter .05s; }
+.fsgate { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: var(--bg); }
+.fsgate-box { max-width: 460px; padding: 28px; text-align: center; display: grid; gap: 14px; justify-items: center; }
+.fsgate-box h2 { margin: 0; }
+.fsgate-box p { margin: 0; color: var(--muted); }
+.card.rules { padding: 14px 16px; text-align: left; display: grid; gap: 6px; }
+.card.rules p { margin: 0; color: var(--muted); font-size: .92rem; }
+@media print { body.guarded #main { display: none; } }
+
+/* fair play on the teacher's screen */
+.prow { grid-template-columns: 44px 48px minmax(140px, 1.3fr) 2fr 70px 100px 230px 110px; }
+.prow .flag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.flag { justify-self: start; font-size: .82rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(239,83,89,.14); color: #FF8A8F; border: 1px solid rgba(239,83,89,.45); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.flag.now { background: var(--red); color: #fff; border-color: var(--red); animation: flagpulse 1.2s ease-in-out infinite; }
+.flag.none { padding: 0; border: 0; background: none; }
+@keyframes flagpulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .flag.now { animation: none; } }
+.flagstrip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(239,83,89,.35); background: rgba(239,83,89,.07); }
+.flagstrip .fs-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.fairreport { max-width: 780px; margin: 22px auto 0; padding: 20px 24px; }
+.fairreport h2 { margin: 0 0 10px; font-size: 1.3rem; }
+.fairreport ul { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 6px; }
+.fairreport .small { font-size: .85rem; margin: 0; }
+@media (max-width: 1000px) { .prow { grid-template-columns: 36px 40px 1fr 1fr 70px 210px; } }

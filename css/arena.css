@@ -284,3 +284,18 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 /* questions from the website's question bank: underlined parts and long, multi-line explanations */
 u.ul { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .review-list .why, .explain, .explainbox { white-space: pre-line; }
+
+/* recent games (teacher setup screen) */
+.recent { max-width: 780px; width: 100%; margin: 18px auto 0; padding: 22px 28px; }
+.recent h2 { font-size: 1.35rem; margin: 0 0 4px; }
+.recent > .muted { margin: 0 0 12px; }
+.recent-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.recent-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.recent-info { display: grid; gap: 3px; min-width: 0; }
+.recent-info b { color: var(--text); overflow-wrap: anywhere; }
+.recent-info .muted { font-size: .85rem; }
+.recent-ctl { display: flex; gap: 6px; flex-shrink: 0; }
+.rstate { justify-self: start; font-size: .78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+.rstate.live { color: #fff; background: var(--red); border-color: var(--red); }
+.rstate.wait { color: var(--cream); }
+@media (max-width: 560px) { .recent { padding: 18px; } .recent-row { flex-direction: column; align-items: stretch; } .recent-ctl > * { flex: 1; } }

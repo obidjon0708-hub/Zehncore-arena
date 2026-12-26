@@ -1,5 +1,5 @@
 // Student accounts: sign-in, home card, picture shop and saved games.
-import { a as t, c as y, e as ordinal, f as num, k as avatar } from "./shared.js";
+import { a as t, c as y, e as ordinal, f as num, k as avatar, n as makeClient, o as rpc } from "./shared.js";
 
 const MESSAGES = {
   invalid_credentials: "Wrong email or password.",
@@ -15,6 +15,14 @@ const explain = (error) =>
 
 export function authCard(client, onDone, pin) {
   const box = t("div");
+  // Teachers sign in to the same place the teacher screen reads from, then continue there. Choosing "Teacher" grants nothing:
+  // the server checks the account on every teacher action. A PIN link is for students, so it starts on "Student".
+  const teacher = makeClient({ persist: true });
+  let role = pin ? "student" : "";
+  const chooseTeacher = async () => {
+    const { data } = await teacher.auth.getSession();
+    if (data.session && role === "teacher") location.href = "/host";
+  };
   const draw = (creating, email = "") => {
     const err = t("p", { class: "err", role: "alert" });
     const name = t("input", { id: "ac-name", autocomplete: "name", maxlength: "80", required: true });
@@ -34,28 +42,64 @@ export function authCard(client, onDone, pin) {
       err.textContent = "";
       const fullName = name.value.trim();
       if (creating && !fullName) return void (err.textContent = "Type your first and last name.");
+      if (!role) return void (err.textContent = "Choose student or teacher first.");
+      const auth = (role === "teacher" ? teacher : client).auth;
       go.disabled = true;
       go.textContent = creating ? "Creating\u2026" : "Signing in\u2026";
       const credentials = { email: mail.value.trim(), password: pass.value };
       const { data, error } = creating
-        ? await client.auth.signUp({ ...credentials, options: { data: { full_name: fullName } } })
-        : await client.auth.signInWithPassword(credentials);
-      if (!error && data.session) return onDone();
+        ? await auth.signUp({ ...credentials, options: { data: { full_name: fullName } } })
+        : await auth.signInWithPassword(credentials);
+      if (!error && data.session) {
+        if (role === "student") return onDone();
+        if (creating) await rpc(teacher, "arena_role", { p_ask: true });
+        return void (location.href = "/host");
+      }
       go.disabled = false;
       go.textContent = label;
       err.textContent = error ? explain(error) : "Open the link we sent to your email, then sign in here.";
     };
+    const note = t("p", { class: "muted" });
+    const choices = ["student", "teacher"].map((id) =>
+      t(
+        "button",
+        {
+          type: "button",
+          style: { flex: "1" },
+          onclick: () => {
+            role = id;
+            err.textContent = "";
+            paint();
+            if (id === "teacher" && !creating) chooseTeacher();
+          },
+        },
+        id === "student" ? "Student" : "Teacher",
+      ),
+    );
+    const paint = () => {
+      choices.forEach((b, i) => b.setAttribute("aria-pressed", String(role === ["student", "teacher"][i])));
+      note.textContent =
+        role === "teacher"
+          ? creating
+            ? "The Sat_bek admin approves new teachers before they can run games."
+            : "You'll go to the teacher screen."
+          : creating
+            ? "Your XP, pictures and game results are saved to your account. Your teacher can see your name, email and results."
+            : `${pin ? `Then you'll join game ${pin}. ` : ""}If you already use the Sat_bek website, use the same email and password.`;
+    };
+    paint();
     box.replaceChildren(
       t(
         "form",
         { class: "card join-card rise", onsubmit: submit },
-        t("h1", { text: creating ? "Create your account" : "Sign in to play" }),
-        t("p", {
-          class: "muted",
-          text: creating
-            ? "Your XP, pictures and game results are saved to your account. Your teacher can see your name, email and results."
-            : `${pin ? `Then you'll join game ${pin}. ` : ""}If you already use the Sat_bek website, use the same email and password.`,
-        }),
+        t("h1", { text: creating ? "Create your account" : "Sign in" }),
+        t(
+          "div",
+          { class: "field", role: "group", "aria-labelledby": "ac-role" },
+          t("b", { id: "ac-role", text: "Are you a student or a teacher?" }),
+          t("div", { class: "seg" }, choices),
+        ),
+        note,
         creating ? field("ac-name", "First and last name", name) : null,
         field("ac-mail", "Email", mail),
         field("ac-pass", creating ? "Password (at least 8 characters)" : "Password", pass),
@@ -66,7 +110,7 @@ export function authCard(client, onDone, pin) {
           { class: "switch-auth", type: "button", onclick: () => draw(!creating, mail.value) },
           creating ? "I already have an account" : "I'm new: create an account",
         ),
-        creating ? null : t("p", { class: "muted xp-rules", text: "Forgot your password? Ask your teacher." }),
+        creating ? null : t("p", { class: "muted xp-rules", text: "Forgot your password? Ask your teacher or the Sat_bek admin." }),
       ),
     );
   };

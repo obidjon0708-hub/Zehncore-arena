@@ -82,6 +82,10 @@ function H(t, s) {
     (document.getElementById("dlg-no").onclick = () => n.close()),
     n.showModal());
 }
+// The role comes from the server. "admin" only decides whether the Admin page button shows; the server checks again there.
+var role = "",
+  btnAdmin = document.getElementById("btn-admin");
+btnAdmin.onclick = () => (location.href = "/admin");
 var h = z({ persist: !0 }),
   C = "arena:host:pin",
   mt = () => {
@@ -139,6 +143,7 @@ async function V(t) {
     pt(t),
     (l.lastState = null),
     (l.lastPlayers = 0),
+    btnAdmin.classList.add("hidden"),
     document.getElementById("btn-games").classList.remove("hidden"));
   let a = document.getElementById("bar-pin");
   ((a.textContent = `PIN ${t}`), a.classList.remove("hidden"), v && v());
@@ -182,7 +187,7 @@ setInterval(() => {
   l.created && !document.hidden && k();
 }, 15e3);
 async function Q(t) {
-  document.getElementById("btn-logout").classList.add("hidden");
+  ((role = ""), btnAdmin.classList.add("hidden"), document.getElementById("btn-logout").classList.add("hidden"));
   let s = e("p", { class: "err", role: "alert", text: t || "" }),
     n = e("input", { id: "email", type: "email", autocomplete: "username", required: !0 }),
     a = e("input", { id: "pass", type: "password", autocomplete: "current-password", required: !0 }),
@@ -207,20 +212,72 @@ async function Q(t) {
       e("h1", { text: "Sign in" }),
       e("p", {
         class: "muted",
-        text: "Use your Sat_bek teacher account. Students sign in to their own accounts on the join page, then enter the PIN.",
+        text: "Use your Sat_bek teacher account.",
       }),
       e("div", { class: "field" }, e("label", { for: "email", text: "Email" }), n),
       e("div", { class: "field" }, e("label", { for: "pass", text: "Password" }), a),
       s,
       e("div", { class: "hactions" }, r),
+      e("a", { class: "switch-auth", href: "/", style: { display: "block", textAlign: "center" } }, "I'm a student, or I need a new account"),
     ),
   ),
     n.focus());
+}
+// Signed in, but the admin hasn't approved this account as a teacher.
+function notTeacher() {
+  let waiting = role === "waiting",
+    err = e("p", { class: "err", role: "alert" }),
+    go = e(
+      "button",
+      {
+        class: "btn gold",
+        type: "button",
+        onclick: async () => {
+          go.disabled = !0;
+          let r = waiting ? await b(h, "arena_role") : await b(h, "arena_role", { p_ask: !0 });
+          if (r.error) return ((go.disabled = !1), void (err.textContent = r.error));
+          if (r.data === "admin" || r.data === "teacher") return it();
+          if (waiting) I("Not approved yet.");
+          ((role = r.data), notTeacher());
+        },
+      },
+      waiting ? "Check again" : "Ask for teacher access",
+    );
+  f(
+    S,
+    e(
+      "section",
+      { class: "setup card rise" },
+      e("span", { class: "tag", text: "Teacher screen" }),
+      e("h1", { text: waiting ? "Waiting for approval" : "This isn't a teacher account yet" }),
+      e("p", {
+        class: "muted",
+        text: waiting
+          ? "Your request was sent. You can run games here as soon as the Sat_bek admin approves it."
+          : "The Sat_bek admin approves every teacher. If you're a student, go to the student page.",
+      }),
+      err,
+      e(
+        "div",
+        { class: "hactions" },
+        e(
+          "button",
+          { class: "btn ghost", type: "button", onclick: async () => (await h.auth.signOut({ scope: "local" }), (location.href = "/")) },
+          "Go to the student page",
+        ),
+        go,
+      ),
+    ),
+  );
 }
 async function it() {
   let { data: t } = await h.auth.getSession();
   if (!t.session) return Q();
   document.getElementById("btn-logout").classList.remove("hidden");
+  let who = await b(h, "arena_role");
+  if (who.error) return (await h.auth.signOut({ scope: "local" }), Q(who.error));
+  role = who.data;
+  if (role !== "admin" && role !== "teacher") return notTeacher();
   let s = await b(h, "arena_list_sets");
   if (s.error)
     return (await h.auth.signOut(), Q(/teacher/i.test(s.error) ? "This account is not the teacher account." : s.error));
@@ -283,6 +340,7 @@ async function q() {
     v && (v(), (v = null)),
     document.getElementById("bar-pin").classList.add("hidden"),
     document.getElementById("btn-end").classList.add("hidden"),
+    btnAdmin.classList.toggle("hidden", role !== "admin"),
     document.getElementById("btn-games").classList.add("hidden"),
     (document.getElementById("bar-sub").textContent = "Arena"));
   let t = l.setup,

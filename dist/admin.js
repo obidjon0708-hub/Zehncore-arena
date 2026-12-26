@@ -7,6 +7,7 @@ const client = makeClient({ persist: true });
 const TZ = "Asia/Tashkent";
 const state = { tab: "activity", preset: "today", from: null, to: null, today: null, week: 0 };
 let request = 0;
+let waiting = 0;
 
 const fmt = (options) => {
   const f = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, ...options });
@@ -100,8 +101,13 @@ async function load(name, args, draw) {
   main.removeAttribute("aria-busy");
   if (res.error) {
     if (/teacher account|permission denied|jwt/i.test(res.error)) {
-      await client.auth.signOut({ scope: "local" });
-      return showLogin("This account can't open the admin page. Sign in with the teacher account.");
+      // An approved teacher keeps their session, so opening this page by mistake doesn't sign them out of the teacher screen.
+      return fill(
+        main,
+        t("h1", { text: "This account can't open the admin page" }),
+        t("p", { class: "adm-note", text: "Only the Sat_bek admin can see it. To use another account, sign out first." }),
+        t("a", { class: "adm-link", href: "/host" }, "Go to the teacher screen"),
+      );
     }
     return fill(
       main,
@@ -128,7 +134,7 @@ function tabs() {
       },
       label,
     );
-  return t("div", { class: "adm-tabs", role: "tablist" }, tab("activity", "Activity"), tab("reports", "Weekly reports"));
+  return t("div", { class: "adm-tabs", role: "tablist" }, tab("activity", "Activity"), tab("reports", "Weekly reports"), tab("teachers", waiting ? `Teachers (${waiting} waiting)` : "Teachers"));
 }
 
 function filters() {
@@ -410,15 +416,52 @@ function drawReports(d) {
   );
 }
 
+function drawTeachers(list) {
+  waiting = list.filter((x) => !x.approved).length;
+  const set = (x, ok) => (ev) => {
+    ev.target.disabled = true;
+    load("arena_admin_set_teacher", { p_user: x.id, p_ok: ok }, drawTeachers);
+  };
+  const button = (label, x, ok) =>
+    t("button", { class: ok ? "btn small" : "btn ghost small", type: "button", "aria-label": `${label} ${x.name || x.email}`, onclick: set(x, ok) }, label);
+  const rows = (approved) =>
+    list
+      .filter((x) => x.approved === approved)
+      .map((x) =>
+        t(
+          "tr",
+          {},
+          cell(t("b", { text: x.name || "No name" }), t("span", { class: "adm-sub", text: x.email })),
+          cell(dateTime(x.at)),
+          approved ? cell(button("Remove", x, false)) : cell(button("Approve", x, true), " ", button("Decline", x, false)),
+        ),
+      );
+  fill(
+    main,
+    tabs(),
+    t("p", {
+      class: "adm-note",
+      text: "Teachers you approve can use every Arena question set and run their own games. They can't open this admin page or see your games. Approve only people you know.",
+    }),
+    t("h2", { text: "Waiting for you" }),
+    table(["Teacher", "Asked", "Your answer"], rows(false), "Nobody is waiting."),
+    t("h2", { text: "Approved teachers" }),
+    table(["Teacher", "Approved", "Access"], rows(true), "You haven't approved any teachers yet."),
+  );
+}
+
 function render() {
+  if (state.tab === "teachers") return load("arena_admin_teachers", {}, drawTeachers);
   if (state.tab === "reports") return load("arena_admin_reports", {}, drawReports);
   const range = state.preset === "today" ? {} : { p_from: state.from, p_to: state.to };
   return load("arena_admin_overview", range, drawActivity);
 }
 
-function start() {
+async function start() {
   actions.classList.remove("hidden");
   fill(main, t("p", { class: "muted", role: "status", text: "Loading…" }));
+  const teachers = await rpc(client, "arena_admin_teachers");
+  if (!teachers.error) waiting = teachers.data.filter((x) => !x.approved).length;
   render();
 }
 

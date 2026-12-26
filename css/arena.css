@@ -426,3 +426,37 @@ body.veiled #main { filter: blur(14px); transition: filter .05s; }
 .fairreport h2 { margin: 0 0 10px; font-size: 1.3rem; }
 .fairreport ul { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 6px; }
 .fairreport .small { font-size: .85rem; margin: 0; }
+
+/* student accounts, XP and picture shop */
+.pfp { display: block; border-radius: 22%; object-fit: cover; background: #fff; }
+.big-avatar .pfp { margin: 0 auto; }
+.ptop .me.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 14px 4px 5px; min-height: 44px; }
+.ptop .me.chip:hover { border-color: var(--accent); }
+.switch-auth { border: 0; background: none; padding: 10px 0 0; color: var(--accent); font-weight: 700; text-decoration: underline; min-height: 44px; width: 100%; }
+.home-me { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.home-me > div { min-width: 0; }
+.home-me h2 { font-size: 1.15rem; overflow-wrap: anywhere; }
+.home-me p { margin: 2px 0 0; }
+.acct-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acct-actions .wide { grid-column: 1 / -1; }
+.shop-top { display: flex; justify-content: space-between; gap: 12px; margin: 0; }
+.shop-top b { color: var(--accent); white-space: nowrap; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.shop-item { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 8px; display: grid; justify-items: center; align-content: start; gap: 5px; font-size: .8rem; font-weight: 600; line-height: 1.25; color: var(--text); text-align: center; }
+.shop-item .pfp { width: 100%; height: auto; aspect-ratio: 1; }
+.shop-item .price { font-weight: 800; color: var(--accent); margin-top: auto; }
+.shop-item .price.own { color: var(--ok); }
+.shop-item[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.buybar { display: flex; align-items: center; gap: 12px; grid-column: 1 / -1; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.buybar > div { flex: 1; min-width: 0; display: grid; }
+.xp-rules { margin: 0; font-size: .88rem; }
+.game-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.game-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; }
+.game-list li > div { min-width: 0; display: grid; gap: 2px; }
+.game-list .muted { font-size: .85rem; }
+.game-list .got { font-weight: 800; color: var(--accent); white-space: nowrap; }
+.tabs { gap: 2px; }
+.tabs button { flex: 1 1 auto; min-width: 0; padding: 8px 6px; font-size: .92rem; }
+.field { grid-template-columns: minmax(0, 1fr); }
+.field input { width: 100%; }
+@media (max-width: 380px) { .tabs button { font-size: .82rem; padding: 8px 2px; } }

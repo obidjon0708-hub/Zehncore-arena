@@ -69,6 +69,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .avatar svg { display: block; }
 .badge-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-3); color: var(--text); border-radius: 99px; padding: 4px 10px; font-weight: 700; font-size: .82rem; }
 .team-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; }
+.team-logo { display: inline-block; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); object-fit: cover; background: #fff; vertical-align: middle; }
+.team-logo.md { width: 44px; height: 44px; }
+.team-logo.xl { width: 132px; height: 132px; border-width: 5px; }
+.team-tag .team-logo { margin-right: 5px; }
+.winner-logo { text-align: center; margin-bottom: 8px; }
 
 .timerbar { height: 5px; background: var(--surface-3); border-radius: 99px; overflow: hidden; }
 .timerbar > i { display: block; height: 100%; background: var(--accent); width: 100%; transform-origin: left; }
